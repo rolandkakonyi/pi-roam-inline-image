@@ -1,34 +1,57 @@
 # Inline images
 
-Show a gallery below a finished Pi Roam assistant reply, above Copy and Quote. Click a
-thumbnail for Pi Roam's full-screen image viewer. Use the arrow keys to browse,
-zoom with the mouse or trackpad, or press Escape to return to the conversation.
+Preview local images directly in Pi Roam conversations. A gallery appears
+below each finished assistant reply, above Copy and Quote. Click a thumbnail
+to open the full-screen viewer without opening a side pane.
+
+![Pi Roam reply with sunset and moonlight thumbnails below the file links](screenshots/inline.png)
 
 ## Install
 
-Clone this repository and install its folder from Pi Roam's Plugins page or
-run `pi-roam plugin install /path/to/pi-roam-inline-image`. The plugin provides
-the transcript's AnswerFoot component; only one plugin can replace it at a time.
+In Pi Roam, open **Plugins** and add `git:github.com/rolandkakonyi/pi-roam-inline-image`
+as a source. Or run this while Pi Roam is running:
+
+```sh
+pi-roam plugin install git:github.com/rolandkakonyi/pi-roam-inline-image
+```
+
+The plugin uses Pi Roam's 1.x API starting at 1.10.0. It replaces the
+transcript's `AnswerFoot` component, so it cannot share that slot with
+another plugin.
 
 ## Use
 
-Ask the assistant to save the picture and include a Markdown image or a
-backticked file path in its final reply:
+Ask the assistant to save the images and include their paths in its final
+reply. Both Markdown images and backticked paths work:
 
 ```markdown
-![Elevation profile](plots/elevation.png)
-`plots/route.webp`
+![Sunset](sunset.png)
+`moonlight.png`
 ```
 
-Paths are absolute or relative to the session's main working folder. The
-plugin reads the current files using the viewer's Pi Roam file permissions.
-It skips missing, inaccessible or undecodable files and files over 25 MiB.
-Supported formats are PNG, JPEG, GIF, WebP, AVIF, BMP and ICO. External URLs
-are not fetched. The original reply, including links, stays intact. Images
-that exist only in tool output are not part of the reply.
+Click a thumbnail, then use the arrow keys to browse, zoom with the mouse
+or trackpad, or download the original file. Press Escape to return to chat.
+
+![Sunset open in the full-screen viewer with navigation, download and close controls](screenshots/viewer.png)
+
+## Which images appear?
+
+- PNG, JPEG, GIF, WebP, AVIF, BMP and ICO files up to 25 MiB each.
+- Paths can be absolute or relative to the session's main working folder.
+  The plugin automatically reads matching files with **your** Pi Roam file
+  permissions. It shows the current files, not snapshots of earlier versions.
+- Missing, inaccessible or undecodable files are skipped. External URLs are
+  not fetched. Images only present in tool output are not part of the gallery.
 
 ## Development
 
-Use Node.js 26.15.1 or later. Run `npm ci --ignore-scripts`, `npm run check`
-and `CHROMIUM_BIN=/path/to/chromium npm test`. The integration test uses a
-temporary Pi Roam server and a scripted model.
+Use Node.js 26.15.1 or later and a Chromium-based browser. The browser test
+starts an isolated Pi Roam server with a scripted model.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+CHROMIUM_BIN=/path/to/chromium npm test
+```
+
+[MIT license](LICENSE) · [Changelog](CHANGELOG.md)
