@@ -1,7 +1,17 @@
 {
-	"name": "pi-roam-inline-image",
+	"name": "@rolandkdev/pi-roam-inline-image",
 	"version": "0.1.0",
-	"private": true,
+	"description": "Preview local images in Pi Roam conversations and browse them in a full-screen viewer.",
+	"keywords": ["pi-roam", "pi-roam-plugin", "image-viewer", "inline-images"],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/rolandkakonyi/pi-roam-inline-image.git"
+	},
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"files": ["plugin.json", "plugin.ts", "web.tsx", "images.ts", "tsconfig.json", "CHANGELOG.md", "SECURITY.md"],
 	"type": "module",
 	"engines": { "node": ">=26.15.1" },
 	"scripts": {

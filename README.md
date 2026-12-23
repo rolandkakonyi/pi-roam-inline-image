@@ -54,4 +54,4 @@ npm run check
 CHROMIUM_BIN=/path/to/chromium npm test
 ```
 
-[MIT license](LICENSE) · [Changelog](CHANGELOG.md)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Changelog](CHANGELOG.md)
