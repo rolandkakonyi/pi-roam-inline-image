@@ -2,9 +2,9 @@
 
 ## Setup and checks
 
-Run from the repository root with npm. Check `node -v` against `engines.node`
-in `package.json`. For the exact Node version used in CI, see
-`.github/workflows/check.yml`.
+Run from the repository root with npm. Use `nvm install` to install and select
+CI's Node version from `.nvmrc`, or check `node -v` against `engines.node`
+in `package.json`.
 
 ```sh
 npm ci --ignore-scripts
