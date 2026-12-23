@@ -5,8 +5,8 @@
 Small fixes and documentation improvements can go straight to a pull request.
 For a significant feature, API change or redesign, open a
 [GitHub issue](https://github.com/rolandkakonyi/pi-roam-inline-image/issues)
-first to discuss the problem and approach. Keep vulnerability details out of
-public issues and pull requests.
+first to discuss the problem and approach. [Report vulnerabilities privately](SECURITY.md),
+never in public issues or pull requests.
 
 ## Run the checks
 
