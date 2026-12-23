@@ -20,3 +20,13 @@ it("ignores examples, commands, ordinary links, unsupported formats and nonlocal
 		"![Remote](https://example.com/image.jpg) ![](//example.com/b.png) `data:image/png,abc.png`",
 	].join("\n")), []);
 });
+
+it("rejects nonlocal paths revealed by decoding Markdown destinations", () => {
+	assert.deepEqual(picturesIn([
+		"![](https%3A%2F%2Fexample.com/a.png)",
+		"![](%2F%2Fexample.com/b.png)",
+		"![](%5C%5Cserver%5Cshare%5Cc.png)",
+		"![](%00d.png)",
+		"![Local](%2Ftmp%2Fe.png)",
+	].join(" ")), [{ path: "/tmp/e.png", alt: "Local" }]);
+});
